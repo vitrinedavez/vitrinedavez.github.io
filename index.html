@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitrine da Vez – Ofertas e Achadinhos Selecionados</title>
+  <meta
+    name="description"
+    content="Vitrine de produtos selecionados com ofertas da Amazon, Shopee, Shein, Mercado Livre e AliExpress."
+  />
+  <meta property="og:title" content="Vitrine da Vez – Ofertas e Achadinhos Selecionados" />
+  <meta
+    property="og:description"
+    content="Curadoria de ofertas, tecnologia, casa e leitura em lojas como Amazon, Shopee, Shein, Mercado Livre e AliExpress."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Pular para os produtos</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img
+          src="assets/favicon.svg"
+          alt=""
+          class="brand-logo"
+          width="36"
+          height="36"
+        />
+        <div>
+          <span class="brand-name" id="store-name">Vitrine da Vez</span>
+          <p class="brand-tagline" id="store-tagline">
+            Curadoria de ofertas em múltiplas lojas
+          </p>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <label class="sr-only" for="search-input">Buscar produtos</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar produto, loja ou categoria..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="clear-search-btn"
+          class="clear-search-btn"
+          aria-label="Limpar busca"
+          hidden
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-pill">Curadoria diária &bull; Múltiplas lojas</span>
+          <h1 id="hero-title">Ofertas e Achadinhos Selecionados</h1>
+          <p id="hero-subtitle">
+            Produtos bem avaliados das principais lojas online. Clique para conferir o preço atualizado e disponibilidade direto na loja oficial.
+          </p>
+        </div>
+
+        <div class="hero-stats" aria-label="Resumo da vitrine">
+          <div class="stat-card">
+            <strong id="stat-total-products">0</strong>
+            <span>Produtos selecionados</span>
+          </div>
+          <div class="stat-card">
+            <strong id="stat-deals-count">0</strong>
+            <span>Com desconto</span>
+          </div>
+          <div class="stat-card">
+            <strong id="stat-categories-count">0</strong>
+            <span>Categorias</span>
+          </div>
+          <div class="stat-card">
+            <strong id="stat-sources-count">0</strong>
+            <span>Lojas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="affiliate-banner" id="affiliate-banner" hidden>
+      <div class="container affiliate-banner-inner">
+        <span class="info-dot" aria-hidden="true">i</span>
+        <p>
+          Transparência: os links desta página redirecionam para lojas parceiras (como <strong>Amazon</strong>, <strong>Shopee</strong>, <strong>Shein</strong>, <strong>Mercado Livre</strong> e <strong>AliExpress</strong>). Podemos receber uma comissão por compras qualificadas, sem custo extra para você.
+        </p>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="toolbar-top">
+            <h2 id="catalog-heading" class="section-title">Catálogo de Produtos</h2>
+            <p class="results-count" id="results-count" aria-live="polite"></p>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="toolbar-filter-rows">
+              <div class="filter-row">
+                <span class="filter-label" id="category-filter-label">Categoria:</span>
+                <div
+                  class="category-chips"
+                  id="category-chips"
+                  role="tablist"
+                  aria-labelledby="category-filter-label"
+                ></div>
+              </div>
+
+              <div class="filter-row">
+                <span class="filter-label" id="source-filter-label">Fonte:</span>
+                <div
+                  class="source-chips"
+                  id="source-chips"
+                  role="tablist"
+                  aria-labelledby="source-filter-label"
+                ></div>
+              </div>
+            </div>
+
+            <div class="secondary-filters">
+              <div class="sort-wrapper">
+                <label class="sr-only" for="sort-select">Ordenar produtos</label>
+                <select id="sort-select">
+                  <option value="featured">Ordenar: Destaques</option>
+                  <option value="discount">Maior desconto</option>
+                  <option value="price-asc">Menor preço</option>
+                  <option value="price-desc">Maior preço</option>
+                  <option value="rating">Melhor avaliação</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>Nenhum produto encontrado</h3>
+          <p>Tente buscar por outro termo ou limpar os filtros aplicados.</p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">
+            Limpar filtros
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-store-name">Vitrine da Vez</strong>
+        <p class="footer-note">
+          Preços e disponibilidade podem variar conforme o estoque e promoções vigentes em cada loja.
+        </p>
+      </div>
+      <div class="footer-links" id="footer-categories"></div>
+    </div>
+  </footer>
+
+  <div
+    class="modal-backdrop"
+    id="product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <button
+        type="button"
+        class="modal-close"
+        id="modal-close-btn"
+        aria-label="Fechar detalhes do produto"
+      >
+        &times;
+      </button>
+
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="modal-image" src="" alt="" />
+        </div>
+        <div class="modal-info">
+          <div class="modal-meta">
+            <span class="category-tag" id="modal-category"></span>
+            <span class="source-tag" id="modal-source"></span>
+          </div>
+          <h2 id="modal-title"></h2>
+          <div class="rating-row" id="modal-rating"></div>
+          <p class="modal-description" id="modal-description"></p>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+          <div class="modal-pricing">
+            <span class="price-old" id="modal-old-price" hidden></span>
+            <div class="price-current-row">
+              <strong class="price-current" id="modal-price"></strong>
+              <span class="discount-pill" id="modal-discount" hidden></span>
+            </div>
+          </div>
+          <a
+            id="modal-product-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            class="btn btn-store btn-block"
+          >
+            Ver oferta na loja
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
