@@ -1,8 +1,36 @@
 (() => {
   const config = window.STORE_CONFIG || {};
-  const catalog = Array.isArray(window.PRODUCTS_CATALOG)
-    ? window.PRODUCTS_CATALOG
-    : [];
+  const catalog = [];
+  const registry = new Map();
+
+  window.registerProduct = (product) => {
+    if (product && typeof product === "object" && product.id) {
+      registry.set(product.id, product);
+    }
+  };
+
+  function loadProductFile(id) {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = `data/products/${encodeURIComponent(id)}.js`;
+      script.onload = resolve;
+      script.onerror = () => {
+        console.warn(`Não foi possível carregar o produto "${id}".`);
+        resolve();
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  async function loadCatalog() {
+    const ids = Array.isArray(window.PRODUCT_FILES) ? window.PRODUCT_FILES : [];
+    await Promise.all(ids.map(loadProductFile));
+    ids.forEach((id) => {
+      if (registry.has(id)) {
+        catalog.push(registry.get(id));
+      }
+    });
+  }
 
   const SOURCE_DEFINITIONS = [
     {
@@ -628,9 +656,11 @@
     });
   }
 
-  applyConfig();
-  renderCategoryChips();
-  renderSourceChips();
-  bindEvents();
-  renderProducts();
+  loadCatalog().then(() => {
+    applyConfig();
+    renderCategoryChips();
+    renderSourceChips();
+    bindEvents();
+    renderProducts();
+  });
 })();

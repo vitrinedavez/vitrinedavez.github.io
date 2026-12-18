@@ -10,7 +10,12 @@ Página estática responsiva para apresentação de produtos e ofertas com tags 
 ├── styles.css          # Layout responsivo, tags de loja e estilos da vitrine
 ├── app.js              # Busca, filtros por categoria/fonte, ordenação e links
 ├── data/
-│   └── products.js     # Configurações da vitrine, tag de afiliado e catálogo
+│   ├── config.js       # Configurações da vitrine e tag de afiliado
+│   └── products/
+│       ├── index.js    # Manifesto GERADO automaticamente (não editar)
+│       └── <id>.js     # Um arquivo por produto
+├── scripts/
+│   └── generate-manifest.py  # Gera data/products/index.js a partir da pasta
 └── assets/
     ├── favicon.svg     # Ícone do site
     └── images/         # Ilustrações SVG dos produtos de exemplo
@@ -27,14 +32,15 @@ Página estática responsiva para apresentação de produtos e ofertas com tags 
 
 ## Como personalizar produtos e fontes
 
-Edite o arquivo `data/products.js`:
+Edite os arquivos em `data/`:
 
 1. **Tag de Associado Amazon (opcional):**
-   Em `window.STORE_CONFIG`, preencha `affiliateTag` com seu ID (ex.: `"seutag-20"`). Links que apontarem para `amazon.com.br` receberão `?tag=seutag-20` automaticamente.
+   Em `data/config.js`, no objeto `window.STORE_CONFIG`, preencha `affiliateTag` com seu ID (ex.: `"seutag-20"`). Links que apontarem para `amazon.com.br` receberão `?tag=seutag-20` automaticamente.
 2. **Nome e textos da vitrine:**
    Ajuste `storeName`, `tagline`, `heroTitle`, `heroSubtitle` e `showAffiliateNotice`.
 3. **Produtos e tags de fonte:**
-   No array `window.PRODUCTS_CATALOG`, altere ou adicione itens com:
+   Cada produto fica em `data/products/<id>.js` e chama `window.registerProduct({ ... })`. Para **adicionar** ou **remover** um produto, crie/apague o arquivo na pasta e rode `python3 scripts/generate-manifest.py`, que regenera `data/products/index.js` com todos os produtos existentes (ordem alfabética pelo nome do arquivo). Campos de cada produto:
+   - `id` (igual ao nome do arquivo)
    - `title`, `category`, `shortDescription`, `highlights`
    - `source`: loja de origem (ex.: `"Amazon"`, `"Shopee"`, `"Shein"`, `"Mercado Livre"`, `"AliExpress"` — caso não seja informado, o site tenta identificar pelo domínio da URL)
    - `price` e `oldPrice` (o percentual de desconto é calculado automaticamente)
